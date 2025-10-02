@@ -44,7 +44,7 @@ class NoteViewController: UIViewController {
     func setupNavigationItem() {
         navigationItem.largeTitleDisplayMode = .never
         navigationController?.navigationBar.standardAppearance.configureWithTransparentBackground()
-        navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
+        navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "Voltar", style: .plain, target: nil, action: nil)
     }
     
     required init?(coder: NSCoder) {

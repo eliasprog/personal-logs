@@ -37,7 +37,7 @@ class ListView: UIView {
     lazy var tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .grouped)
         tableView.backgroundColor = .background
-        tableView.alwaysBounceVertical = false
+        tableView.alwaysBounceVertical = true
         tableView.alwaysBounceHorizontal = false
         tableView.delegate = self
         tableView.dataSource = self
@@ -54,7 +54,11 @@ class ListView: UIView {
         delegate?.didSelectNote(with: id)
     }
     
-    //MARK: Setup Views
+    func askToUnlok(with id: UUID) {
+        delegate?.askForPasswordToUnlock(for: id)
+    }
+    
+    //MARK: - Setup Views
     func setupTableView() {
         emptyStateImageView.removeFromSuperview()
         self.addSubview(tableView)
@@ -82,7 +86,8 @@ class ListView: UIView {
 
 //MARK: - UITableView Delegate and DataSource
 extension ListView: UITableViewDataSource, UITableViewDelegate {
- 
+    
+        // MARK: - POPULATING
         func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
             notes.count
         }
@@ -103,7 +108,8 @@ extension ListView: UITableViewDataSource, UITableViewDelegate {
             
             return cell
         }
-        
+    
+        // MARK: - SWIPES
         func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
             let currentNote = notes[indexPath.row]
             
@@ -129,14 +135,15 @@ extension ListView: UITableViewDataSource, UITableViewDelegate {
             
             return UISwipeActionsConfiguration(actions: [lockAction])
         }
-        
+    
+        // MARK: - TABLE VIEW ACTION
         func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
             let currentNote = notes[indexPath.row]
             
             if !currentNote.locked {
                 showDetailOfNote(with: currentNote.id)
             } else {
-                delegate?.askForPasswordToUnlock(for: currentNote.id)
+                askToUnlok(with: currentNote.id)
             }
         }
         

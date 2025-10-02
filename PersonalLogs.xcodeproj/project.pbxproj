@@ -113,8 +113,6 @@
 		064502D4247BD46800AA475E /* PersonalLogs */ = {
 			isa = PBXGroup;
 			children = (
-				064502D5247BD46800AA475E /* AppDelegate.swift */,
-				064502D7247BD46800AA475E /* SceneDelegate.swift */,
 				0676FB2D247D26FB008CB582 /* Protocols */,
 				0676FB762484B659008CB582 /* Extensions */,
 				06450300247BD5AE00AA475E /* Helpers */,
@@ -125,6 +123,8 @@
 				064502E0247BD46F00AA475E /* LaunchScreen.storyboard */,
 				064502E3247BD46F00AA475E /* Info.plist */,
 				064502DD247BD46F00AA475E /* Preview Content */,
+				064502D5247BD46800AA475E /* AppDelegate.swift */,
+				064502D7247BD46800AA475E /* SceneDelegate.swift */,
 			);
 			path = PersonalLogs;
 			sourceTree = "<group>";
@@ -149,9 +149,9 @@
 		064502FB247BD4D100AA475E /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				0676FB792484B980008CB582 /* OnBoardingViewController.swift */,
 				064502F7247BD4BD00AA475E /* ListViewController.swift */,
 				064502F9247BD4CC00AA475E /* NoteViewController.swift */,
-				0676FB792484B980008CB582 /* OnBoardingViewController.swift */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -159,9 +159,9 @@
 		064502FC247BD4E900AA475E /* View */ = {
 			isa = PBXGroup;
 			children = (
-				064502D9247BD46800AA475E /* NoteView.swift */,
-				06450307247C2E6C00AA475E /* ListView.swift */,
 				0676FB7B2484B994008CB582 /* OnBoardingView.swift */,
+				06450307247C2E6C00AA475E /* ListView.swift */,
+				064502D9247BD46800AA475E /* NoteView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -491,6 +491,7 @@
 				DEVELOPMENT_TEAM = 526YR6WHWC;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = PersonalLogs/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -511,6 +512,7 @@
 				DEVELOPMENT_TEAM = 526YR6WHWC;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = PersonalLogs/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
